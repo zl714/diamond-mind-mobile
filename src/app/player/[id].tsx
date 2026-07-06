@@ -286,30 +286,45 @@ export default function PlayerProfile() {
                       <Num style={{ ...type.data, color: color.ink.strong }}>{`${adh.pct}%`}</Num>
                     </View>
                   ) : null}
-                  {a.status === 'active' && (prog.daysPerWeek || 0) !== 0 ? (
-                    <Btn
-                      label={loggedToday ? 'Log another session' : 'Log session'}
-                      tone={loggedToday ? 'ghost' : 'primary'}
-                      onPress={() =>
-                        router.push({ pathname: '/session-log', params: { playerId: p.id, assignmentId: a.id } })
-                      }
-                      style={{ marginTop: space.x3 }}
-                    />
-                  ) : null}
+                  <View style={{ flexDirection: 'row', gap: space.x2, marginTop: space.x3, flexWrap: 'wrap' }}>
+                    {a.status === 'active' && (prog.daysPerWeek || 0) !== 0 ? (
+                      <Btn
+                        label={loggedToday ? 'Log another session' : 'Log session'}
+                        tone={loggedToday ? 'ghost' : 'primary'}
+                        onPress={() =>
+                          router.push({ pathname: '/session-log', params: { playerId: p.id, assignmentId: a.id } })
+                        }
+                        style={{ flex: 1 }}
+                      />
+                    ) : null}
+                    <Btn label="View program" tone="ghost" onPress={() => router.push(`/program/${prog.id}`)} style={{ flex: 1 }} />
+                  </View>
                 </View>
               );
             })
           ) : (
-            <Text style={[type.sm, { color: color.ink.secondary, marginTop: space.x2 }]}>
-              No active program. The program generator ships in the training-loop stage — assignments made on the web
-              app show up here after import.
-            </Text>
+            <>
+              <Text style={[type.sm, { color: color.ink.secondary, marginTop: space.x2, marginBottom: space.x3 }]}>
+                No active program — generate one from this player's assessed numbers, or assign an existing program from
+                Train.
+              </Text>
+              <View style={{ flexDirection: 'row', gap: space.x2, flexWrap: 'wrap' }}>
+                <Btn label="Generate a program" onPress={() => router.push(`/generate/${p.id}`)} style={{ flex: 1 }} />
+                <Btn label="Assign existing" tone="ghost" onPress={() => router.push('/(tabs)/train')} style={{ flex: 1 }} />
+              </View>
+            </>
           )}
         </Card>
 
         {/* tool grades */}
         <Card>
-          <Eyebrow>Tool grades</Eyebrow>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Eyebrow>Tool grades</Eyebrow>
+            <Pressable onPress={() => router.push({ pathname: '/assess/new', params: { pid: p.id } })} style={styles.smallBtn}>
+              <ClipboardCheck size={14} color={color.accent.text} strokeWidth={1.75} />
+              <Text style={[type.label, { color: color.accent.text, fontFamily: font.sansSemiBold }]}>New assessment</Text>
+            </Pressable>
+          </View>
           <Text style={[type.label, { color: color.ink.muted, marginTop: 2 }]}>
             {d.band ? `Percentile vs ${d.band} · Baseball-Savant scale` : 'Percentile vs age band'}
           </Text>

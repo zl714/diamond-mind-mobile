@@ -5,16 +5,64 @@
    the sunken surface; "Recently deleted" restore bar covers a missed undo
    toast; pinned Add-player CTA. Search-empty is distinct from true-empty. */
 import { router } from 'expo-router';
-import { Search, UserPlus, Users } from 'lucide-react-native';
+import { ClipboardList, Search, UserPlus, Users } from 'lucide-react-native';
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Undo2, X } from 'lucide-react-native';
 
-import { Avatar, Btn, EmptyState, Num, PillBadge } from '@/components/kit';
+import { Avatar, Btn, EmptyState, Num, PillBadge, Segments } from '@/components/kit';
 import derive from '@/lib/derive';
+import da from '@/lib/derive-assess';
 import { useToast } from '@/components/Toast';
 import { useStore, CT } from '@/lib/useStore';
 import { color, font, radius, shadow, space, touch, type } from '@/lib/theme';
+
+const MODULE_LABEL: Record<string, string> = { hitting: 'Hitting', throwing: 'Throwing', speed: 'Speed', fielding: 'Fielding', body: 'Body' };
+
+function AssessRow({ s }: { s: any }) {
+  const player = CT.store.getPlayer(s.playerId);
+  return (
+    <Pressable
+      onPress={() => router.push(`/assess/${s.id}`)}
+      style={({ pressed }) => [styles.row, pressed && { backgroundColor: color.surface.pressed }]}>
+      <Avatar name={player ? player.name : '?'} />
+      <View style={{ flex: 1 }}>
+        <Text style={[type.body, { color: color.ink.hi, fontFamily: font.sansSemiBold }]}>{player ? player.name : 'Unknown player'}</Text>
+        <Text style={[type.label, { color: color.ink.secondary, marginTop: 1 }]} numberOfLines={1}>
+          {(s.modules || []).map((m: string) => MODULE_LABEL[m] || m).join(' · ') || 'Legacy session'}
+        </Text>
+      </View>
+      <Num style={{ ...type.label, color: color.ink.muted }}>{CT.formatDate(s.date)}</Num>
+    </Pressable>
+  );
+}
+
+function AssessmentsList() {
+  const { sessions } = useStore((ct: any) => ({ sessions: da.sessionsSorted() }));
+  return (
+    <View style={{ flex: 1 }}>
+      {sessions.length === 0 ? (
+        <EmptyState
+          icon={ClipboardList}
+          title="No assessments yet"
+          msg="Run a modular assessment to start tracking percentiles."
+          actionLabel="New assessment"
+          onAction={() => router.push('/assess/new')}
+        />
+      ) : (
+        <FlatList
+          data={sessions}
+          keyExtractor={(s: any) => s.id}
+          contentContainerStyle={styles.list}
+          renderItem={({ item }) => <AssessRow s={item} />}
+        />
+      )}
+      <View style={styles.ctaWrap}>
+        <Btn label="New assessment" onPress={() => router.push('/assess/new')} />
+      </View>
+    </View>
+  );
+}
 
 const SEAM: Record<string, string> = {
   red: color.danger.fill,
@@ -57,6 +105,7 @@ function PlayerRow({ p }: { p: any }) {
 }
 
 export default function Roster() {
+  const [tab, setTab] = useState<'players' | 'assess'>('players');
   const [q, setQ] = useState('');
   const toast = useToast();
 
@@ -69,6 +118,24 @@ export default function Roster() {
   const filtered = q.trim()
     ? players.filter((p: any) => p.name.toLowerCase().includes(q.trim().toLowerCase()))
     : players;
+
+  if (tab === 'assess') {
+    return (
+      <View style={{ flex: 1 }}>
+        <View style={styles.segWrap}>
+          <Segments
+            options={[
+              { key: 'players', label: 'Players' },
+              { key: 'assess', label: 'Assessments' },
+            ]}
+            value={tab}
+            onChange={(k) => setTab(k as any)}
+          />
+        </View>
+        <AssessmentsList />
+      </View>
+    );
+  }
 
   const restoreBar =
     trash && trash.snapshot?.player && trash.snapshot.player.id !== dismissedTrash ? (
@@ -98,6 +165,16 @@ export default function Roster() {
 
   return (
     <View style={{ flex: 1 }}>
+      <View style={styles.segWrap}>
+        <Segments
+          options={[
+            { key: 'players', label: 'Players' },
+            { key: 'assess', label: 'Assessments' },
+          ]}
+          value={tab}
+          onChange={(k) => setTab(k as any)}
+        />
+      </View>
       <View style={styles.searchWrap}>
         <Search size={18} color={color.ink.muted} strokeWidth={1.75} />
         <TextInput
@@ -136,6 +213,7 @@ export default function Roster() {
 }
 
 const styles = StyleSheet.create({
+  segWrap: { paddingHorizontal: space.x4, paddingTop: space.x3 },
   searchWrap: {
     flexDirection: 'row',
     alignItems: 'center',

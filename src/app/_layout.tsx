@@ -51,6 +51,14 @@ export default function RootLayout() {
     headerShown: false,
   };
 
+  // Full-screen modals (wizards): headerShown so a Cancel/step-dot header can
+  // render, but presented modally (not a push) — assess/new, program-builder,
+  // and the generator wizard all use this.
+  const fullModal = {
+    presentation: 'fullScreenModal' as const,
+    headerShown: true,
+  };
+
   return (
     <ToastProvider>
       <StatusBar style="dark" />
@@ -67,6 +75,11 @@ export default function RootLayout() {
         <Stack.Screen name="player/[id]" options={{ title: 'Player' }} />
         <Stack.Screen name="player-form" options={sheet} />
         <Stack.Screen name="session-log" options={sheet} />
+        <Stack.Screen name="assess/new" options={fullModal} />
+        <Stack.Screen name="assess/[sessionId]" options={{ title: 'Assessment' }} />
+        <Stack.Screen name="program/[id]" options={{ title: 'Program' }} />
+        <Stack.Screen name="program-builder" options={fullModal} />
+        <Stack.Screen name="generate/[playerId]" options={fullModal} />
       </Stack>
     </ToastProvider>
   );
