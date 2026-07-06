@@ -3,13 +3,18 @@
    Active: icon brand cyan (non-text chrome) + label accent.text. Labels always
    visible (sunlight legibility). Selection haptic on tab change. */
 import { Tabs, router } from 'expo-router';
-import { ClipboardList, House, PencilLine, Settings, Trophy, Users } from 'lucide-react-native';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Bell, ClipboardList, House, PencilLine, Settings, Trophy, Users } from 'lucide-react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import derive from '@/lib/derive';
 import * as haptics from '@/lib/haptics';
+import { useStore } from '@/lib/useStore';
 import { color, font, shadow, touch } from '@/lib/theme';
 
 function MoundButton() {
+  // Context dot: warn-amber on the ring's upper-right when today has unlogged
+  // program-day rows.
+  const due = useStore(() => derive.dueTodayRows().some((r: any) => !r.logged));
   return (
     <View style={styles.moundSlot}>
       <Pressable
@@ -23,8 +28,32 @@ function MoundButton() {
             <PencilLine size={28} color="#FFFFFF" strokeWidth={1.75} />
           </View>
         </View>
+        {due ? <View style={styles.moundDot} /> : null}
       </Pressable>
     </View>
+  );
+}
+
+function BellButton() {
+  // Badge = alerts.build() count, danger dot rollup — derived, never stored.
+  const { count, hasRed } = useStore(() => {
+    const alerts = derive.buildAlerts();
+    return { count: alerts.length, hasRed: alerts.some((a: any) => a.severity === 'red') };
+  });
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Alerts, ${count} active`}
+      onPress={() => router.push('/alerts')}
+      hitSlop={8}
+      style={{ paddingHorizontal: 8 }}>
+      <Bell size={22} color={color.ink.secondary} strokeWidth={1.75} />
+      {count > 0 ? (
+        <View style={[styles.badge, { backgroundColor: hasRed ? color.danger.fill : color.warn.fill }]}>
+          <Text style={styles.badgeText}>{count > 9 ? '9+' : count}</Text>
+        </View>
+      ) : null}
+    </Pressable>
   );
 }
 
@@ -35,9 +64,18 @@ function GearButton() {
       accessibilityLabel="Settings"
       onPress={() => router.push('/settings')}
       hitSlop={8}
-      style={{ paddingHorizontal: 16 }}>
+      style={{ paddingLeft: 8, paddingRight: 16 }}>
       <Settings size={22} color={color.ink.secondary} strokeWidth={1.75} />
     </Pressable>
+  );
+}
+
+function HeaderRight() {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      <BellButton />
+      <GearButton />
+    </View>
   );
 }
 
@@ -51,7 +89,7 @@ export default function TabLayout() {
         headerStyle: { backgroundColor: color.bg.base },
         headerTitleStyle: { fontFamily: font.sansSemiBold, color: color.ink.hi, fontSize: 17 },
         headerShadowVisible: false,
-        headerRight: () => <GearButton />,
+        headerRight: () => <HeaderRight />,
         sceneStyle: { backgroundColor: color.bg.base },
         tabBarActiveTintColor: color.accent.text,
         tabBarInactiveTintColor: color.ink.muted,
@@ -144,5 +182,33 @@ const styles = StyleSheet.create({
     backgroundColor: color.accent.text,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  moundDot: {
+    position: 'absolute',
+    top: 2,
+    right: 2,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: color.warn.fill,
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+  },
+  badge: {
+    position: 'absolute',
+    top: -4,
+    right: 0,
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
+    paddingHorizontal: 3,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeText: {
+    color: '#FFFFFF',
+    fontFamily: font.sansSemiBold,
+    fontSize: 10,
+    fontVariant: ['tabular-nums'],
   },
 });

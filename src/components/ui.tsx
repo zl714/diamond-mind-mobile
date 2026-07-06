@@ -1,6 +1,7 @@
-/* ui.tsx — stage-1 primitives (Card, Eyebrow, Num, StatTile, PillBadge,
-   EmptyState placeholder). Full component kit (DiamondRing, DiamondMeter,
-   Toast, ConfirmSheet) lands in stage 2. */
+/* ui.tsx — base primitives (Card, Eyebrow, Num, StatTile, PillBadge,
+   EmptyState). Stage-2 additions (Avatar, Btn, Chip, Field, FeedRow, action
+   EmptyState) live in kit.tsx, which re-exports these; hero marks in
+   DiamondRing/DiamondMeter; sheets in Sheet.tsx; toasts in Toast.tsx. */
 import type { LucideIcon } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View, type TextStyle, type ViewStyle } from 'react-native';

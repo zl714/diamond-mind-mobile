@@ -1,0 +1,1356 @@
+{
+  "schemaVersion": 4,
+  "updatedAt": "2026-07-06T16:56:19.581Z",
+  "settings": {
+    "orgName": "Diamond Mind BC",
+    "coachName": "Coach Z",
+    "onboarding": {
+      "dismissed": false
+    },
+    "assessPreset": [
+      "hitting",
+      "throwing",
+      "speed"
+    ],
+    "speedDefault": null,
+    "lessonFocusDefault": "hitting",
+    "drillSeedVersion": 1
+  },
+  "teams": [],
+  "seasons": [],
+  "players": [
+    {
+      "id": "plr_demo_cole",
+      "name": "Cole Ramsey",
+      "birthdate": "2011-03-14",
+      "level": "HS",
+      "bats": "R",
+      "throws": "R",
+      "positions": [
+        "P",
+        "SS"
+      ],
+      "teamId": null,
+      "jersey": "21",
+      "notes": "",
+      "photoInitials": "",
+      "readiness": null,
+      "createdAt": "2026-07-06T16:56:19.578Z",
+      "updatedAt": "2026-07-06T16:56:19.578Z"
+    },
+    {
+      "id": "plr_demo_jax",
+      "name": "Jaxon Lee",
+      "birthdate": "2013-06-02",
+      "level": "youth",
+      "bats": "R",
+      "throws": "R",
+      "positions": [
+        "P",
+        "3B"
+      ],
+      "teamId": null,
+      "jersey": "7",
+      "notes": "",
+      "photoInitials": "",
+      "readiness": null,
+      "createdAt": "2026-07-06T16:56:19.579Z",
+      "updatedAt": "2026-07-06T16:56:19.579Z"
+    },
+    {
+      "id": "plr_demo_theo",
+      "name": "Theo Alvarez",
+      "birthdate": "2014-09-21",
+      "level": "youth",
+      "bats": "L",
+      "throws": "R",
+      "positions": [
+        "OF"
+      ],
+      "teamId": null,
+      "jersey": "4",
+      "notes": "",
+      "photoInitials": "",
+      "readiness": null,
+      "createdAt": "2026-07-06T16:56:19.579Z",
+      "updatedAt": "2026-07-06T16:56:19.579Z"
+    },
+    {
+      "id": "plr_demo_mason",
+      "name": "Mason Brooks",
+      "birthdate": "2012-01-08",
+      "level": "youth",
+      "bats": "R",
+      "throws": "R",
+      "positions": [
+        "C",
+        "1B"
+      ],
+      "teamId": null,
+      "jersey": "12",
+      "notes": "",
+      "photoInitials": "",
+      "readiness": null,
+      "createdAt": "2026-07-06T16:56:19.579Z",
+      "updatedAt": "2026-07-06T16:56:19.579Z"
+    }
+  ],
+  "anthroReadings": [
+    {
+      "id": "anth_mr9gp857_pp716m",
+      "playerId": "plr_demo_cole",
+      "date": "2026-06-06",
+      "heightIn": 70,
+      "weightLb": 155,
+      "notes": "",
+      "createdAt": "2026-07-06T16:56:19.579Z"
+    },
+    {
+      "id": "anth_mr9gp857_nw6x0e",
+      "playerId": "plr_demo_jax",
+      "date": "2026-06-06",
+      "heightIn": 65,
+      "weightLb": 128,
+      "notes": "",
+      "createdAt": "2026-07-06T16:56:19.579Z"
+    }
+  ],
+  "assessmentSessions": [
+    {
+      "id": "as_demo_0",
+      "playerId": "plr_demo_cole",
+      "date": "2026-05-22",
+      "type": "assessment",
+      "modules": [
+        "hitting",
+        "throwing",
+        "speed"
+      ],
+      "moduleNotes": {},
+      "location": "",
+      "notes": "",
+      "createdAt": "2026-07-06T16:56:19.579Z"
+    },
+    {
+      "id": "as_demo_1",
+      "playerId": "plr_demo_cole",
+      "date": "2026-06-30",
+      "type": "assessment",
+      "modules": [
+        "hitting",
+        "throwing",
+        "speed"
+      ],
+      "moduleNotes": {},
+      "location": "",
+      "notes": "",
+      "createdAt": "2026-07-06T16:56:19.580Z"
+    },
+    {
+      "id": "as_demo_2",
+      "playerId": "plr_demo_mason",
+      "date": "2026-06-26",
+      "type": "assessment",
+      "modules": [
+        "fielding"
+      ],
+      "moduleNotes": {},
+      "location": "",
+      "notes": "",
+      "createdAt": "2026-07-06T16:56:19.580Z"
+    }
+  ],
+  "metricReadings": [
+    {
+      "id": "mr_mr9gp857_9jqo2a",
+      "playerId": "plr_demo_cole",
+      "assessmentSessionId": "as_demo_0",
+      "metricKey": "exitVeloMax",
+      "value": 84,
+      "unit": "mph",
+      "aggregation": "max",
+      "context": "game",
+      "device": "manual",
+      "confidence": "med",
+      "basePath": null,
+      "source": "assessment",
+      "sessionLogId": null,
+      "date": "2026-05-22",
+      "correctsId": null,
+      "voided": false,
+      "createdAt": "2026-07-06T16:56:19.579Z"
+    },
+    {
+      "id": "mr_mr9gp857_xtpfo0",
+      "playerId": "plr_demo_cole",
+      "assessmentSessionId": "as_demo_0",
+      "metricKey": "batSpeed",
+      "value": 62,
+      "unit": "mph",
+      "aggregation": "max",
+      "context": "game",
+      "device": "manual",
+      "confidence": "med",
+      "basePath": null,
+      "source": "assessment",
+      "sessionLogId": null,
+      "date": "2026-05-22",
+      "correctsId": null,
+      "voided": false,
+      "createdAt": "2026-07-06T16:56:19.579Z"
+    },
+    {
+      "id": "mr_mr9gp857_6zzrze",
+      "playerId": "plr_demo_cole",
+      "assessmentSessionId": "as_demo_0",
+      "metricKey": "fastballVelo",
+      "value": 74,
+      "unit": "mph",
+      "aggregation": "max",
+      "context": "game",
+      "device": "manual",
+      "confidence": "med",
+      "basePath": null,
+      "source": "assessment",
+      "sessionLogId": null,
+      "date": "2026-05-22",
+      "correctsId": null,
+      "voided": false,
+      "createdAt": "2026-07-06T16:56:19.579Z"
+    },
+    {
+      "id": "mr_mr9gp857_nds6t9",
+      "playerId": "plr_demo_cole",
+      "assessmentSessionId": "as_demo_0",
+      "metricKey": "sixtyYard",
+      "value": 7.6,
+      "unit": "sec",
+      "aggregation": "max",
+      "context": "test",
+      "device": "manual",
+      "confidence": "med",
+      "basePath": null,
+      "source": "assessment",
+      "sessionLogId": null,
+      "date": "2026-05-22",
+      "correctsId": null,
+      "voided": false,
+      "createdAt": "2026-07-06T16:56:19.579Z"
+    },
+    {
+      "id": "mr_mr9gp858_kywhdp",
+      "playerId": "plr_demo_cole",
+      "assessmentSessionId": "as_demo_1",
+      "metricKey": "exitVeloMax",
+      "value": 88,
+      "unit": "mph",
+      "aggregation": "max",
+      "context": "game",
+      "device": "manual",
+      "confidence": "med",
+      "basePath": null,
+      "source": "assessment",
+      "sessionLogId": null,
+      "date": "2026-06-30",
+      "correctsId": null,
+      "voided": false,
+      "createdAt": "2026-07-06T16:56:19.580Z"
+    },
+    {
+      "id": "mr_mr9gp858_u9z45l",
+      "playerId": "plr_demo_cole",
+      "assessmentSessionId": "as_demo_1",
+      "metricKey": "batSpeed",
+      "value": 66,
+      "unit": "mph",
+      "aggregation": "max",
+      "context": "game",
+      "device": "manual",
+      "confidence": "med",
+      "basePath": null,
+      "source": "assessment",
+      "sessionLogId": null,
+      "date": "2026-06-30",
+      "correctsId": null,
+      "voided": false,
+      "createdAt": "2026-07-06T16:56:19.580Z"
+    },
+    {
+      "id": "mr_mr9gp858_av4jyg",
+      "playerId": "plr_demo_cole",
+      "assessmentSessionId": "as_demo_1",
+      "metricKey": "fastballVelo",
+      "value": 77,
+      "unit": "mph",
+      "aggregation": "max",
+      "context": "game",
+      "device": "manual",
+      "confidence": "med",
+      "basePath": null,
+      "source": "assessment",
+      "sessionLogId": null,
+      "date": "2026-06-30",
+      "correctsId": null,
+      "voided": false,
+      "createdAt": "2026-07-06T16:56:19.580Z"
+    },
+    {
+      "id": "mr_mr9gp858_rsafbg",
+      "playerId": "plr_demo_cole",
+      "assessmentSessionId": "as_demo_1",
+      "metricKey": "sixtyYard",
+      "value": 7.4,
+      "unit": "sec",
+      "aggregation": "max",
+      "context": "test",
+      "device": "manual",
+      "confidence": "med",
+      "basePath": null,
+      "source": "assessment",
+      "sessionLogId": null,
+      "date": "2026-06-30",
+      "correctsId": null,
+      "voided": false,
+      "createdAt": "2026-07-06T16:56:19.580Z"
+    },
+    {
+      "id": "mr_mr9gp858_42of6n",
+      "playerId": "plr_demo_mason",
+      "assessmentSessionId": "as_demo_2",
+      "metricKey": "popTime",
+      "value": 2.25,
+      "unit": "sec",
+      "aggregation": "max",
+      "context": "test",
+      "device": "manual",
+      "confidence": "med",
+      "basePath": 60,
+      "source": "assessment",
+      "sessionLogId": null,
+      "date": "2026-06-26",
+      "correctsId": null,
+      "voided": false,
+      "createdAt": "2026-07-06T16:56:19.580Z"
+    },
+    {
+      "id": "mr_mr9gp859_nna5at",
+      "playerId": "plr_demo_theo",
+      "assessmentSessionId": null,
+      "metricKey": "exitVeloMax",
+      "value": 61,
+      "unit": "mph",
+      "aggregation": "max",
+      "context": "tee",
+      "device": "manual",
+      "confidence": "med",
+      "basePath": null,
+      "source": "session",
+      "sessionLogId": "sl_demo_lesson",
+      "date": "2026-07-05",
+      "correctsId": null,
+      "voided": false,
+      "createdAt": "2026-07-06T16:56:19.581Z"
+    }
+  ],
+  "games": [
+    {
+      "id": "gm_demo_1",
+      "seasonId": null,
+      "teamId": null,
+      "date": "2026-07-01",
+      "opponent": "River Hawks",
+      "homeAway": "home",
+      "scoreFor": 6,
+      "scoreAgainst": 3,
+      "ipg": null,
+      "final": false,
+      "boxVersion": 1,
+      "decisions": {},
+      "notes": "",
+      "createdAt": "2026-07-06T16:56:19.581Z"
+    }
+  ],
+  "battingStatLines": [
+    {
+      "id": "bat_mr9gp859_nitbj5",
+      "gameId": "gm_demo_1",
+      "playerId": "plr_demo_theo",
+      "pa": 4,
+      "ab": 3,
+      "h": 2,
+      "b2": 1,
+      "b3": 0,
+      "hr": 0,
+      "bb": 1,
+      "hbp": 0,
+      "sf": 0,
+      "so": 0,
+      "sb": 0,
+      "cs": 0,
+      "r": 1,
+      "rbi": 2,
+      "qab": null,
+      "createdAt": "2026-07-06T16:56:19.581Z"
+    }
+  ],
+  "pitchingAppearances": [
+    {
+      "id": "pit_mr9gp859_0l88uu",
+      "gameId": "gm_demo_1",
+      "playerId": "plr_demo_jax",
+      "outs": 12,
+      "bf": 17,
+      "h": 4,
+      "r": 2,
+      "er": 1,
+      "bb": 1,
+      "so": 6,
+      "hbp": 0,
+      "hr": 0,
+      "pitches": 70,
+      "strikes": 44,
+      "firstPitchStrikes": 0,
+      "firstPitchPA": 0,
+      "createdAt": "2026-07-06T16:56:19.581Z"
+    }
+  ],
+  "fieldingStatLines": [
+    {
+      "id": "fld_mr9gp859_2wyyq6",
+      "gameId": "gm_demo_1",
+      "playerId": "plr_demo_mason",
+      "position": "C",
+      "po": 8,
+      "a": 1,
+      "e": 0,
+      "createdAt": "2026-07-06T16:56:19.581Z"
+    }
+  ],
+  "workloadLogs": [
+    {
+      "id": "wl_mr9gp857_xasaau",
+      "playerId": "plr_demo_jax",
+      "date": "2026-07-04",
+      "type": "game",
+      "pitches": 70,
+      "outs": 12,
+      "rpe": null,
+      "sourceRef": null,
+      "notes": "",
+      "createdAt": "2026-07-06T16:56:19.579Z"
+    },
+    {
+      "id": "wl_mr9gp857_ecbsvn",
+      "playerId": "plr_demo_cole",
+      "date": "2026-06-28",
+      "type": "game",
+      "pitches": 45,
+      "outs": 9,
+      "rpe": null,
+      "sourceRef": null,
+      "notes": "",
+      "createdAt": "2026-07-06T16:56:19.579Z"
+    }
+  ],
+  "dailyCheckIns": [
+    {
+      "id": "chk_mr9gp857_ptkhnz",
+      "playerId": "plr_demo_theo",
+      "date": "2026-07-03",
+      "soreness": 3,
+      "fatigue": null,
+      "sleepHours": null,
+      "mood": null,
+      "painLevel": 4,
+      "armPain": true,
+      "painLocation": "elbow",
+      "notes": "",
+      "createdAt": "2026-07-06T16:56:19.579Z"
+    }
+  ],
+  "drills": [
+    {
+      "id": "drl_seed_dynamic-warmup",
+      "name": "Dynamic Warm-Up (RAMP)",
+      "category": "throwing",
+      "description": "5–8 min Raise / Activate / Mobilize / Potentiate: light jog, skips, leg swings, arm circles, band pull-aparts. No static stretching before throwing (Driveline youth).",
+      "videoUrl": null,
+      "equipment": [],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_jband-series",
+      "name": "J-Band Series",
+      "category": "throwing",
+      "description": "1×10 each: forward fly, reverse fly, internal rotation, external rotation, bicep curl, tricep extension. 9–10U: lightest band or no band (Driveline).",
+      "videoUrl": null,
+      "equipment": [
+        "J-Bands"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_throwers-ten",
+      "name": "Thrower's Ten Light-DB Block",
+      "category": "throwing",
+      "description": "Pick 4–6 of: D2 flexion/extension, ER/IR at 0° + 90° abduction, scaption, prone row, prone horizontal abduction. Standard 3×10, fatiguing by rep 10, ZERO pain (Wilk/Andrews). Youth: 1–2×10–15 at 0–2 lb.",
+      "videoUrl": null,
+      "equipment": [
+        "Light dumbbells"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_wrist-weight-drills",
+      "name": "Wrist-Weight Series (13+)",
+      "category": "throwing",
+      "description": "Two-arm swings, two-arm throws, Cuban press, pivot pickoffs — 1×10 each (Driveline youth). 13+ only.",
+      "videoUrl": null,
+      "equipment": [
+        "Wrist weights"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_light-catch",
+      "name": "Light Catch Play",
+      "category": "throwing",
+      "description": "5–10 min of easy catch at 45–90 ft, age-scaled. Conversation pace — recovery volume, not work.",
+      "videoUrl": null,
+      "equipment": [
+        "Baseball",
+        "Glove"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_recovery-plyocare",
+      "name": "Recovery Tosses + Pull-Aparts",
+      "category": "throwing",
+      "description": "Plyo/tennis-ball upward toss 2×10 + band pull-aparts 2×10 after throwing. Optional but recommended (Driveline recovery).",
+      "videoUrl": null,
+      "equipment": [
+        "Plyo or tennis ball",
+        "Band"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_longtoss-stretchout",
+      "name": "Long-Toss Stretch-Out",
+      "category": "throwing",
+      "description": "Arc throws, extending distance as the arm allows — \"listen to your arm\" (Jaeger). Distance ceiling = the age cap on your program; never push through tightness.",
+      "videoUrl": null,
+      "equipment": [
+        "Baseball"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_longtoss-pulldowns",
+      "name": "Long-Toss Pull-Downs",
+      "category": "throwing",
+      "description": "Compression phase: come in ~10 ft per throw, ball on a line, shuffle step. MAX INTENT — 15 and older only (Jaeger phase 2).",
+      "videoUrl": null,
+      "equipment": [
+        "Baseball"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_online-firm-throws",
+      "name": "Firm On-a-Line Throws (youth)",
+      "category": "throwing",
+      "description": "10 firm throws at 60–90 ft, on a line but NOT max intent. The 9–12U substitute for pull-downs.",
+      "videoUrl": null,
+      "equipment": [
+        "Baseball"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_flatground-changeup",
+      "name": "Flat-Ground Change-Ups",
+      "category": "throwing",
+      "description": "10–15 change-ups on flat ground, 13+ only. Fastball + change-up before ANY breaking ball (Pitch Smart).",
+      "videoUrl": null,
+      "equipment": [
+        "Baseball"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_plyo-reverse-throws",
+      "name": "Plyo Reverse Throws",
+      "category": "throwing",
+      "description": "1×5 @ 1000 g + 1×5 @ 450 g into a wall/net (Driveline youth volumes). Drill-pattern intent, not max effort.",
+      "videoUrl": null,
+      "equipment": [
+        "Plyo balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_plyo-pivot-pickoffs",
+      "name": "Plyo Pivot Pickoffs",
+      "category": "throwing",
+      "description": "1×10 @ 450 g. Feel the hips lead the arm.",
+      "videoUrl": null,
+      "equipment": [
+        "Plyo balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_plyo-rollins",
+      "name": "Plyo Roll-Ins",
+      "category": "throwing",
+      "description": "1×5 @ 450 g + 1×5 @ 225 g. Smooth arm path — regress lighter if the pattern breaks.",
+      "videoUrl": null,
+      "equipment": [
+        "Plyo balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_plyo-stepbacks",
+      "name": "Plyo Step-Backs",
+      "category": "throwing",
+      "description": "1×2 each @ 225 / 150 / 100 g. Regress lighter if form breaks.",
+      "videoUrl": null,
+      "equipment": [
+        "Plyo balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_plyo-walking-windups",
+      "name": "Plyo Walking Wind-Ups",
+      "category": "throwing",
+      "description": "1×2 each @ 225 / 150 / 100 g. Momentum + timing, not effort.",
+      "videoUrl": null,
+      "equipment": [
+        "Plyo balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_weighted-ball-ladder",
+      "name": "Weighted-Ball Pull-Down Ladder (GATED 15+)",
+      "category": "throwing",
+      "description": "5–8 throws each at 6 / 5 / 4 oz descending, max intent. HARD RULES: 15+ with confirmed skeletal maturity; 1 high day/week; OFF-SEASON only; ANY elbow/shoulder pain terminates the block (Reinold 2018 — 24% injury rate in unmanaged programs).",
+      "videoUrl": null,
+      "equipment": [
+        "Weighted balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_run-and-gun",
+      "name": "Run-and-Gun Pull-Downs (GATED 17+)",
+      "category": "throwing",
+      "description": "3–5 throws each at 7 / 6 / 5 / 4 oz, max intent with a running start. 17+ only; ≥72 h between high days (Driveline velocity phase).",
+      "videoUrl": null,
+      "equipment": [
+        "Weighted balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_bullpen-blend",
+      "name": "Bullpen (taper)",
+      "category": "throwing",
+      "description": "20–35 pitches: fastball + change-up first, then breaking stuff (17+ only for breaking). Every pitch counts against the Pitch Smart daily budget.",
+      "videoUrl": null,
+      "equipment": [
+        "Mound",
+        "Catcher"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_interval-throwing-step",
+      "name": "Interval Throwing Step (ITP)",
+      "category": "throwing",
+      "description": "One Texas Children's interval-throwing ladder session: warm-up toss, distance blocks with 2-min rests, cool-down. The day's notes carry the exact throws @ feet.",
+      "videoUrl": null,
+      "equipment": [
+        "Baseball"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_soreness-check",
+      "name": "Soreness Check (gate)",
+      "category": "throwing",
+      "description": "Texas Children's soreness rules — run BEFORE every ITP step: soreness gone within 15 warm-up throws = continue; soreness persists = stop, take 2 days off, drop back one step; sore more than 1 hour after throwing or the next day = 1 day off, repeat the same step; acute PAIN = stop and get a medical referral.",
+      "videoUrl": null,
+      "equipment": [],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_tee-contact-ladder",
+      "name": "Tee Contact-Point Ladder",
+      "category": "hitting",
+      "description": "3×6 through the contact-point ladder (inside / middle / outside, thirds of the zone). Advance a tier only at ≥70% quality contact.",
+      "videoUrl": null,
+      "equipment": [
+        "Tee",
+        "Balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_tee-max-intent",
+      "name": "Tee Max-Intent Swings",
+      "category": "hitting",
+      "description": "2×5 at full intent off the tee. Track best tee exit velo weekly — intent is the stimulus.",
+      "videoUrl": null,
+      "equipment": [
+        "Tee",
+        "Balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_front-toss-location",
+      "name": "Front-Toss Called Locations",
+      "category": "hitting",
+      "description": "2–3×6 with the feeder calling location before each toss. Contact quality over result.",
+      "videoUrl": null,
+      "equipment": [
+        "L-screen",
+        "Balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.573Z",
+      "updatedAt": "2026-07-06T16:56:19.573Z"
+    },
+    {
+      "id": "drl_seed_front-toss-max",
+      "name": "Front-Toss Max Intent",
+      "category": "hitting",
+      "description": "2–3×5 full-intent swings off front toss. A-swings only — stop the round when intent drops.",
+      "videoUrl": null,
+      "equipment": [
+        "L-screen",
+        "Balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_soft-toss-tracking",
+      "name": "Soft-Toss Tracking",
+      "category": "hitting",
+      "description": "2×6 soft toss with eyes tracking ball-to-barrel. Rhythm and barrel accuracy day.",
+      "videoUrl": null,
+      "equipment": [
+        "Balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_wiffle-barrel",
+      "name": "Wiffle Barrel Accuracy",
+      "category": "hitting",
+      "description": "1×6 with wiffles/mini-balls — pure barrel accuracy, small target, no radar.",
+      "videoUrl": null,
+      "equipment": [
+        "Wiffle balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_two-strike-round",
+      "name": "Two-Strike Round",
+      "category": "hitting",
+      "description": "1–2×6 with a two-strike approach: choke, spread, battle mode. Compete on every pitch.",
+      "videoUrl": null,
+      "equipment": [
+        "Balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_machine-velocity-ladder",
+      "name": "Machine Velocity Ladder",
+      "category": "hitting",
+      "description": "2×6 each at game −5 / game / game +5 mph. HELMET + L-SCREEN required (Little League machine-safety guidance).",
+      "videoUrl": null,
+      "equipment": [
+        "Pitching machine",
+        "Helmet",
+        "L-screen"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_live-bp-plan",
+      "name": "Live BP With a Plan",
+      "category": "hitting",
+      "description": "4–5×6 behind an L-screen with ONE approach constraint per round (e.g. oppo only, gap-to-gap, hunt a zone).",
+      "videoUrl": null,
+      "equipment": [
+        "L-screen",
+        "Balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_oppo-round",
+      "name": "Oppo Round",
+      "category": "hitting",
+      "description": "2×6 driving the ball to the opposite field. Let it travel; stay through the big part of the field.",
+      "videoUrl": null,
+      "equipment": [
+        "Balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_mixed-pitch-recognition",
+      "name": "Mixed-Pitch Recognition (16+)",
+      "category": "hitting",
+      "description": "4×6 with mixed speeds/shapes — swing/take decisions graded, not contact. 16+ only.",
+      "videoUrl": null,
+      "equipment": [
+        "Machine or live arm"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_ou-bat-block",
+      "name": "Overload/Underload Bat Block (GATED)",
+      "category": "hitting",
+      "description": "Game bat 2×5 → overload +20% 2–3×5 → underload −20% 2–3×5 → game bat max. 100% intent or terminate the round; 48 h between sessions; OFF-SEASON only; −3 BBCOR / post-PHV (Driveline/Axe/Blast protocol).",
+      "videoUrl": null,
+      "equipment": [
+        "Overload/underload bats"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_light-bat-speed",
+      "name": "Light-Bat Speed Rounds",
+      "category": "hitting",
+      "description": "2×8 max-speed swings with a broomstick or ultra-light bat. The pre-puberty bat-speed substitute — speed without load.",
+      "videoUrl": null,
+      "equipment": [
+        "Broomstick or light bat"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_competition-round",
+      "name": "Competition Round (16+)",
+      "category": "hitting",
+      "description": "Scored live rounds — points for barrels, quality takes, and situational execution. Compete under pressure. 16+.",
+      "videoUrl": null,
+      "equipment": [
+        "L-screen",
+        "Balls"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_medball-scoop",
+      "name": "Med-Ball Rotational Scoop",
+      "category": "strength",
+      "description": "Rotational scoop toss EACH side, done fresh before lifting (NHSSCA/EBP). Ball: 4 lb youth / 6 lb ages 13–15 / 8–10 lb 16+.",
+      "videoUrl": null,
+      "equipment": [
+        "Med ball"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_medball-shotput",
+      "name": "Med-Ball Shot-Put Throw",
+      "category": "strength",
+      "description": "Rotational shot-put throw into a wall, each side. Hips fire first.",
+      "videoUrl": null,
+      "equipment": [
+        "Med ball"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_medball-chest",
+      "name": "Med-Ball Chest Pass",
+      "category": "strength",
+      "description": "Explosive two-hand chest pass into a wall or to a partner.",
+      "videoUrl": null,
+      "equipment": [
+        "Med ball"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_medball-slam",
+      "name": "Med-Ball Slam (13+)",
+      "category": "strength",
+      "description": "Overhead slam, full-body extension to floor. 13+ only.",
+      "videoUrl": null,
+      "equipment": [
+        "Med ball"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_bw-squat",
+      "name": "Bodyweight Squat",
+      "category": "strength",
+      "description": "Full-depth bodyweight squat, tempo control. Own the pattern before any load.",
+      "videoUrl": null,
+      "equipment": [],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_goblet-squat",
+      "name": "Goblet Squat (13+)",
+      "category": "strength",
+      "description": "Squat holding a dumbbell/kettlebell at the chest. Load only at the top of the rep range with clean form.",
+      "videoUrl": null,
+      "equipment": [
+        "Dumbbell or kettlebell"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_hinge-glute-bridge",
+      "name": "Hip Hinge + Glute Bridge",
+      "category": "strength",
+      "description": "Hinge pattern drill + glute bridge. Posterior chain foundation for throwing and sprinting.",
+      "videoUrl": null,
+      "equipment": [],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_kb-rdl",
+      "name": "Kettlebell RDL (13+)",
+      "category": "strength",
+      "description": "Romanian deadlift with a kettlebell. Flat back, soft knees, hamstrings load the hinge.",
+      "videoUrl": null,
+      "equipment": [
+        "Kettlebell"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_pushup-prog",
+      "name": "Push-Up Progression",
+      "category": "strength",
+      "description": "Incline → floor → feet-elevated push-ups. Earn the harder variation with 2 clean weeks.",
+      "videoUrl": null,
+      "equipment": [],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_band-row",
+      "name": "Band Row",
+      "category": "strength",
+      "description": "Standing or half-kneeling band row. Squeeze the shoulder blade — posture muscle for throwers.",
+      "videoUrl": null,
+      "equipment": [
+        "Band"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_chinup-prog",
+      "name": "Chin-Up Progression (13+)",
+      "category": "strength",
+      "description": "Band-assisted → bodyweight chin-ups, AMRAP sets with perfect control.",
+      "videoUrl": null,
+      "equipment": [
+        "Bar",
+        "Band"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_split-squat",
+      "name": "Split Squat",
+      "category": "strength",
+      "description": "Static split squat each side. Single-leg strength + balance under control.",
+      "videoUrl": null,
+      "equipment": [],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_farmer-carry",
+      "name": "Farmer Carry",
+      "category": "strength",
+      "description": "Heavy-ish carry 20 yd per trip, tall posture, no lean. Grip + trunk.",
+      "videoUrl": null,
+      "equipment": [
+        "Dumbbells or kettlebells"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_pallof-press",
+      "name": "Pallof Press",
+      "category": "strength",
+      "description": "Anti-rotation band press each side. The trunk resists — nothing moves.",
+      "videoUrl": null,
+      "equipment": [
+        "Band"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_broad-jump",
+      "name": "Broad Jump",
+      "category": "strength",
+      "description": "Standing broad jump, stick the landing. Full recovery between reps.",
+      "videoUrl": null,
+      "equipment": [],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_box-jump",
+      "name": "Box Jump (16+)",
+      "category": "strength",
+      "description": "Jump to a modest box, step down. Height is not the goal — crisp takeoff is. 16+.",
+      "videoUrl": null,
+      "equipment": [
+        "Plyo box"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_lateral-bounds",
+      "name": "Lateral Bounds",
+      "category": "strength",
+      "description": "Skater bounds side-to-side, stick each landing. Lateral power for fielding + base running.",
+      "videoUrl": null,
+      "equipment": [],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_band-er-ytw",
+      "name": "Band ER + Y-T-W",
+      "category": "strength",
+      "description": "Band external rotation + prone/incline Y-T-W raises — EVERY lift day (Cressey shoulder care).",
+      "videoUrl": null,
+      "equipment": [
+        "Band"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_hip-tspine-mobility",
+      "name": "Hip + T-Spine Mobility",
+      "category": "strength",
+      "description": "5 min every session: 90/90 hips, T-spine rotations, thoracic extension over a roller.",
+      "videoUrl": null,
+      "equipment": [
+        "Foam roller"
+      ],
+      "createdAt": "2026-07-06T16:56:19.574Z",
+      "updatedAt": "2026-07-06T16:56:19.574Z"
+    },
+    {
+      "id": "drl_seed_trap-bar-dl",
+      "name": "Trap-Bar Deadlift (16+)",
+      "category": "strength",
+      "description": "Trap-bar deadlift. Add 2.5–5% ONLY at the top of the rep range with clean form. NO 1RM testing before skeletal maturity (AAP/NSCA) — estimate from 3–5RM.",
+      "videoUrl": null,
+      "equipment": [
+        "Trap bar"
+      ],
+      "createdAt": "2026-07-06T16:56:19.575Z",
+      "updatedAt": "2026-07-06T16:56:19.575Z"
+    },
+    {
+      "id": "drl_seed_landmine-press",
+      "name": "Landmine Press (16+)",
+      "category": "strength",
+      "description": "Half-kneeling or standing landmine press each side — shoulder-friendly overhead pattern. 16+.",
+      "videoUrl": null,
+      "equipment": [
+        "Landmine",
+        "Barbell"
+      ],
+      "createdAt": "2026-07-06T16:56:19.575Z",
+      "updatedAt": "2026-07-06T16:56:19.575Z"
+    },
+    {
+      "id": "drl_seed_sprints-accel",
+      "name": "Acceleration Sprints",
+      "category": "speed",
+      "description": "4–6 × 10–30 yd sprints at full effort with FULL recovery (walk back + rest). Quality over volume.",
+      "videoUrl": null,
+      "equipment": [
+        "Cones"
+      ],
+      "createdAt": "2026-07-06T16:56:19.575Z",
+      "updatedAt": "2026-07-06T16:56:19.575Z"
+    },
+    {
+      "id": "drl_seed_sprint-mechanics",
+      "name": "Sprint Mechanics (A-Skips / Wall Drills)",
+      "category": "speed",
+      "description": "A-skips, wall drills, arm-action work. Positions first, speed second.",
+      "videoUrl": null,
+      "equipment": [],
+      "createdAt": "2026-07-06T16:56:19.575Z",
+      "updatedAt": "2026-07-06T16:56:19.575Z"
+    },
+    {
+      "id": "drl_seed_cod-agility",
+      "name": "Change-of-Direction 5-10-5",
+      "category": "speed",
+      "description": "Pro-agility 5-10-5 pattern work — low hips through the cut, plant outside foot.",
+      "videoUrl": null,
+      "equipment": [
+        "Cones"
+      ],
+      "createdAt": "2026-07-06T16:56:19.575Z",
+      "updatedAt": "2026-07-06T16:56:19.575Z"
+    },
+    {
+      "id": "drl_seed_jump-play",
+      "name": "Athletic Play (9–12U)",
+      "category": "speed",
+      "description": "Races, hops, single-leg balance games, tag. Athleticism through PLAY at 9–12U — fun is the program.",
+      "videoUrl": null,
+      "equipment": [],
+      "createdAt": "2026-07-06T16:56:19.575Z",
+      "updatedAt": "2026-07-06T16:56:19.575Z"
+    }
+  ],
+  "programs": [
+    {
+      "id": "prg_demo_arm",
+      "templateId": null,
+      "name": "Arm Care + Long Toss",
+      "type": "throwing",
+      "source": "manual",
+      "goalId": null,
+      "generatorMeta": null,
+      "description": "",
+      "weeks": 6,
+      "daysPerWeek": 3,
+      "days": [
+        {
+          "weekIndex": 0,
+          "dayIndex": 0,
+          "title": "Bands + long toss",
+          "intensity": "medium",
+          "items": [
+            {
+              "id": "pi_mr9gp858_4g0ilx",
+              "kind": "step",
+              "text": "J-bands warm-up"
+            },
+            {
+              "id": "pi_mr9gp858_738gy4",
+              "kind": "step",
+              "text": "Long toss to 120 ft"
+            },
+            {
+              "id": "pi_mr9gp858_lazktp",
+              "kind": "step",
+              "text": "Recovery stretch"
+            }
+          ]
+        },
+        {
+          "weekIndex": 0,
+          "dayIndex": 1,
+          "title": "Light catch",
+          "intensity": "low",
+          "items": [
+            {
+              "id": "pi_mr9gp858_ppb3ba",
+              "kind": "step",
+              "text": "Easy catch 60 ft"
+            }
+          ]
+        }
+      ],
+      "ageBands": [
+        "9-10U",
+        "11-12U",
+        "13-14U",
+        "15-16U",
+        "17-18U"
+      ],
+      "ageGateMin": null,
+      "clinicianRequired": false,
+      "archived": false,
+      "createdAt": "2026-07-06T16:56:19.580Z",
+      "updatedAt": "2026-07-06T16:56:19.580Z"
+    }
+  ],
+  "programAssignments": [
+    {
+      "id": "asg_demo_1",
+      "playerId": "plr_demo_cole",
+      "programId": "prg_demo_arm",
+      "startDate": "2026-06-22",
+      "daysOfWeek": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "status": "active",
+      "notes": "",
+      "createdAt": "2026-07-06T16:56:19.580Z"
+    }
+  ],
+  "sessionLogs": [
+    {
+      "id": "sl_demo_p0",
+      "playerId": "plr_demo_cole",
+      "date": "2026-06-22",
+      "focus": null,
+      "assignmentId": "asg_demo_1",
+      "programDayRef": null,
+      "itemChecks": {},
+      "extraDrillIds": [],
+      "notes": "",
+      "rpe": 5,
+      "throws": 25,
+      "ratingDelta": null,
+      "createdAt": "2026-07-06T16:56:19.580Z",
+      "updatedAt": "2026-07-06T16:56:19.580Z"
+    },
+    {
+      "id": "sl_demo_p1",
+      "playerId": "plr_demo_cole",
+      "date": "2026-06-24",
+      "focus": null,
+      "assignmentId": "asg_demo_1",
+      "programDayRef": null,
+      "itemChecks": {},
+      "extraDrillIds": [],
+      "notes": "",
+      "rpe": 5,
+      "throws": 25,
+      "ratingDelta": null,
+      "createdAt": "2026-07-06T16:56:19.580Z",
+      "updatedAt": "2026-07-06T16:56:19.580Z"
+    },
+    {
+      "id": "sl_demo_p2",
+      "playerId": "plr_demo_cole",
+      "date": "2026-06-27",
+      "focus": null,
+      "assignmentId": "asg_demo_1",
+      "programDayRef": null,
+      "itemChecks": {},
+      "extraDrillIds": [],
+      "notes": "",
+      "rpe": 5,
+      "throws": 25,
+      "ratingDelta": null,
+      "createdAt": "2026-07-06T16:56:19.580Z",
+      "updatedAt": "2026-07-06T16:56:19.580Z"
+    },
+    {
+      "id": "sl_demo_p3",
+      "playerId": "plr_demo_cole",
+      "date": "2026-06-29",
+      "focus": null,
+      "assignmentId": "asg_demo_1",
+      "programDayRef": null,
+      "itemChecks": {},
+      "extraDrillIds": [],
+      "notes": "",
+      "rpe": 5,
+      "throws": 25,
+      "ratingDelta": null,
+      "createdAt": "2026-07-06T16:56:19.580Z",
+      "updatedAt": "2026-07-06T16:56:19.580Z"
+    },
+    {
+      "id": "sl_demo_p4",
+      "playerId": "plr_demo_cole",
+      "date": "2026-07-02",
+      "focus": null,
+      "assignmentId": "asg_demo_1",
+      "programDayRef": null,
+      "itemChecks": {},
+      "extraDrillIds": [],
+      "notes": "",
+      "rpe": 5,
+      "throws": 25,
+      "ratingDelta": null,
+      "createdAt": "2026-07-06T16:56:19.581Z",
+      "updatedAt": "2026-07-06T16:56:19.581Z"
+    },
+    {
+      "id": "sl_demo_lesson",
+      "playerId": "plr_demo_theo",
+      "date": "2026-07-05",
+      "focus": "hitting",
+      "assignmentId": null,
+      "programDayRef": null,
+      "itemChecks": {},
+      "extraDrillIds": [],
+      "notes": "Tee work — stay inside the ball",
+      "rpe": null,
+      "throws": null,
+      "ratingDelta": 0.5,
+      "createdAt": "2026-07-06T16:56:19.581Z",
+      "updatedAt": "2026-07-06T16:56:19.581Z"
+    }
+  ]
+}
