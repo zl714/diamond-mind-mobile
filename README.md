@@ -1,56 +1,45 @@
-# Welcome to your Expo app 👋
+# Diamond Mind Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native (Expo) port of the Diamond Mind web app (`~/Desktop/coach-tracker`).
+The web app's pure-logic modules are copied **byte-identical** into `src/core/`
+and run unmodified behind a `window`/`localStorage` shim. Storage keys are
+byte-identical too (`diamondMind.v3`, `diamondMind.v3.trash`), so a web Export
+imports with zero schema translation.
 
-## Get started
+## Layout
 
-1. Install dependencies
+- `src/core/` — 11 verbatim web files (constants, model, benchmarks,
+  programs-data, stats, pitchsmart, migrate, store, drills-seed,
+  generator-data, generator) + `shim.js`, `kv-adapter[.native].js`,
+  `io-core.js` (pure export/import envelope), `boot.js`, `index.js`
+  (contract load order).
+- `src/lib/` — `theme.ts` (frozen token system), `haptics.ts`, `useStore.ts`
+  (store.subscribe → useSyncExternalStore), `io-native.ts` (picker/share).
+- `src/app/` — expo-router: `(tabs)` shell (Home · Roster · Mound · Train ·
+  Season), `settings` (export/import/start-fresh — COMPLETE), `session-log`
+  formSheet (stub until stage 2).
+- `parity/` — golden parity suite. `scripts/generate-golden.js` runs
+  `parity/scenarios.js` against the ORIGINAL web source (read-only) under a
+  frozen clock + seeded PRNG and writes `parity/golden/core.json`; jest runs
+  the same scenarios against `src/core` and must match exactly.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Commands
 
 ```bash
-npm run reset-project
+npm test          # golden parity + invariant tests (node, no native deps)
+npm run golden    # regenerate goldens from ~/Desktop/coach-tracker/js
+npx expo start    # dev server (Expo Go works — expo-sqlite kv-store)
+npx expo export --platform web
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Invariants (do not break)
 
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- store stays SYNCHRONOUS — never async-ify `src/core/store.js`
+- age band derived from birthdate at read time, never stored
+- append-only collections (metricReadings, workloadLogs) throw on update()
+- assignments never pre-generate sessions; boot order: load → seeds.ensure →
+  autoCompleteEndedAssignments — before first render (`src/app/_layout.tsx`)
+- trash lives outside state so exports stay clean
+- RULES_VERSION 2 stamped into generatorMeta unchanged
+- brand cyan #00AEEF is non-text only; red is danger only; Savant ramp never
+  used for brand chrome
