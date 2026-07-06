@@ -75,6 +75,11 @@ export default function RootLayout() {
         <Stack.Screen name="player/[id]" options={{ title: 'Player' }} />
         <Stack.Screen name="player-form" options={sheet} />
         <Stack.Screen name="session-log" options={sheet} />
+        <Stack.Screen name="game-form" options={sheet} />
+        <Stack.Screen name="game/[id]" options={{ title: 'Box score' }} />
+        <Stack.Screen name="armsafety/index" options={{ title: 'Arm Safety' }} />
+        <Stack.Screen name="armsafety/[pid]" options={{ title: 'Arm Safety' }} />
+        <Stack.Screen name="checkin" options={sheet} />
         <Stack.Screen name="assess/new" options={fullModal} />
         <Stack.Screen name="assess/[sessionId]" options={{ title: 'Assessment' }} />
         <Stack.Screen name="program/[id]" options={{ title: 'Program' }} />

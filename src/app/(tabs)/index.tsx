@@ -153,7 +153,7 @@ export default function Home() {
   return (
     <ScrollView contentContainerStyle={styles.wrap}>
       {/* SAFETY HERO — arm status IS the home hero */}
-      <Pressable onPress={() => router.push('/alerts')}>
+      <Pressable onPress={() => router.push('/armsafety')}>
         <Card style={{ padding: 0, overflow: 'hidden' }}>
           <View
             style={{
