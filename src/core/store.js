@@ -462,4 +462,31 @@
     clearAll: clearAll,
     deepClone: deepClone
   };
+
+  // ---- cross-tab sync (web only) ----
+  // Each browser tab holds its own in-memory `state` and writes the WHOLE
+  // blob back to localStorage on every mutation (persist(), above). With no
+  // cross-tab reconciliation, a second tab left open on a stale in-memory
+  // copy can silently clobber data written by another tab: it still has the
+  // OLD full state in memory, so its next commit() persists that stale blob
+  // over whatever the other tab just saved. The browser's `storage` event
+  // fires in every OTHER same-origin tab whenever localStorage changes here,
+  // so listening for it and refreshing our in-memory `state` (then notifying
+  // subscribers) keeps a backgrounded tab from ever being that stale writer.
+  // This does not merge concurrent edits made in the same instant — it
+  // closes the "stale second tab silently overwrites newer data" failure
+  // mode, which was the reproducible risk.
+  try {
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function' &&
+        typeof document !== 'undefined') {
+      window.addEventListener('storage', function (e) {
+        if (e.key !== KEY || !e.newValue) return;
+        let parsed = null;
+        try { parsed = JSON.parse(e.newValue); } catch (err) { return; }
+        if (!parsed || !isValidState(parsed)) return;
+        state = normalize(parsed);
+        emit();
+      });
+    }
+  } catch (e) { /* no-op outside a real browser (native / node / jest) */ }
 })();

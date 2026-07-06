@@ -98,10 +98,10 @@ function ProgramsView() {
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: space.x4 }}>
         <Text style={[type.h4, { color: color.ink.hi }]}>Programs</Text>
         <View style={{ flexDirection: 'row', gap: space.x2 }}>
-          <Pressable onPress={() => setPickPlayer(true)} style={styles.iconBtn} accessibilityLabel="Generate a program">
+          <Pressable hitSlop={8} onPress={() => setPickPlayer(true)} style={styles.iconBtn} accessibilityLabel="Generate a program">
             <Wand2 size={18} color={color.accent.text} strokeWidth={1.75} />
           </Pressable>
-          <Pressable onPress={() => router.push('/program-builder')} style={styles.iconBtn} accessibilityLabel="New program">
+          <Pressable hitSlop={8} onPress={() => router.push('/program-builder')} style={styles.iconBtn} accessibilityLabel="New program">
             <Plus size={18} color={color.accent.text} strokeWidth={1.75} />
           </Pressable>
         </View>

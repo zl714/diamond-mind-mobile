@@ -2,14 +2,27 @@
    Org/coach names, Export all (v4 envelope → share sheet), Import (document
    picker → io-core validation → per-collection count confirm → importAll),
    Start fresh (double-confirm), About (schemaVersion / RULES_VERSION /
-   drillSeedVersion in mono). */
+   drillSeedVersion in mono).
+
+   NOTE: react-native's `Alert.alert` has NO web implementation (Alert.js only
+   branches on Platform.OS === 'ios' | 'android' — on web it is a silent
+   no-op). This screen's confirm/error UI used Alert.alert exclusively, so on
+   the Expo web build Export showed no error feedback and Import's "This
+   REPLACES everything..." confirmation (the only place that calls
+   io.commitImport) never appeared at all — the picked file was parsed but
+   never committed. Confirms now use the app's own cross-platform ConfirmSheet
+   (RN Modal) and errors use the toast, both of which render identically on
+   web, iOS and Android. */
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TextInput, Pressable, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, TextInput, Pressable, View } from 'react-native';
 
 import CT from '@/core';
 import { Card, Eyebrow, Num } from '@/components/ui';
+import { ConfirmSheet } from '@/components/Sheet';
+import { useToast } from '@/components/Toast';
 import * as haptics from '@/lib/haptics';
 import * as io from '@/lib/io-native';
+import type { ImportPrepared } from '@/lib/io-native';
 import { useStore } from '@/lib/useStore';
 import { color, radius, space, touch, type } from '@/lib/theme';
 
@@ -44,7 +57,11 @@ function Button({
 
 export default function SettingsScreen() {
   const settings = useStore((ct) => ct.store.getSettings());
+  const toast = useToast();
   const [busy, setBusy] = useState(false);
+  const [importPrepared, setImportPrepared] = useState<ImportPrepared | null>(null);
+  // 0 = closed, 1 = first "Start fresh" confirm, 2 = final "Erase everything?" confirm.
+  const [startFreshStep, setStartFreshStep] = useState<0 | 1 | 2>(0);
 
   const onExport = async () => {
     try {
@@ -53,7 +70,7 @@ export default function SettingsScreen() {
       if (res) haptics.success();
     } catch (e: any) {
       haptics.error();
-      Alert.alert('Export failed', e?.message || 'Could not export.');
+      toast.show(e?.message || 'Export failed — could not export.');
     } finally {
       setBusy(false);
     }
@@ -64,63 +81,40 @@ export default function SettingsScreen() {
       setBusy(true);
       const prepared = await io.pickImport();
       if (!prepared) return; // cancelled
-      const lines = prepared.counts.map((c) => `${c.count}  ${c.label}`).join('\n');
-      const note = prepared.from === 'v2' ? '\n\nLegacy Coach Tracker (v2) file — it will be upgraded on import.' : '';
-      Alert.alert(
-        'Import data',
-        `This REPLACES everything currently in Diamond Mind with the file contents:\n\n${lines || 'No records found in this file.'}${note}\n\nExport a backup first if you want one.`,
-        [
-          { text: 'Cancel', style: 'cancel' },
-          {
-            text: 'Replace & import',
-            style: 'destructive',
-            onPress: () => {
-              try {
-                io.commitImport(prepared);
-                haptics.success();
-                Alert.alert('Imported', `${prepared.data.players?.length || 0} players + all data loaded.`);
-              } catch (e: any) {
-                haptics.error();
-                Alert.alert('Import failed', e?.message || 'Invalid file.');
-              }
-            },
-          },
-        ],
-      );
+      setImportPrepared(prepared);
     } catch (e: any) {
       haptics.error();
-      Alert.alert('Import failed', e?.message || 'Invalid file.');
+      toast.show(e?.message || 'Import failed — invalid file.');
     } finally {
       setBusy(false);
     }
   };
 
-  const onStartFresh = () => {
-    Alert.alert(
-      'Start fresh',
-      'Erase ALL players, sessions, games, drills, and programs? This cannot be undone — export a backup first if you want one.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Continue',
-          style: 'destructive',
-          onPress: () =>
-            Alert.alert('Erase everything?', 'Last chance — this wipes the device copy.', [
-              { text: 'Cancel', style: 'cancel' },
-              {
-                text: 'Erase everything',
-                style: 'destructive',
-                onPress: () => {
-                  CT.store.clearAll();
-                  CT.seeds.ensure(); // reseed the canonical drill library
-                  haptics.error();
-                },
-              },
-            ]),
-        },
-      ],
-    );
+  const onConfirmImport = () => {
+    if (!importPrepared) return;
+    try {
+      io.commitImport(importPrepared);
+      haptics.success();
+      toast.show(`Imported — ${importPrepared.data.players?.length || 0} players + all data loaded.`);
+    } catch (e: any) {
+      haptics.error();
+      toast.show(e?.message || 'Import failed — invalid file.');
+    } finally {
+      setImportPrepared(null);
+    }
   };
+
+  const onEraseEverything = () => {
+    CT.store.clearAll();
+    CT.seeds.ensure(); // reseed the canonical drill library
+    haptics.error();
+    toast.show('All data erased — drill library reseeded.');
+    setStartFreshStep(0);
+  };
+
+  const importLines = importPrepared ? importPrepared.counts.map((c) => `${c.count}  ${c.label}`).join('\n') : '';
+  const importNote =
+    importPrepared?.from === 'v2' ? '\n\nLegacy Coach Tracker (v2) file — it will be upgraded on import.' : '';
 
   return (
     <ScrollView contentContainerStyle={styles.wrap}>
@@ -147,7 +141,7 @@ export default function SettingsScreen() {
         <View style={{ gap: space.x2, marginTop: space.x3 }}>
           <Button label={busy ? 'Working…' : 'Export all data'} onPress={onExport} />
           <Button label="Import (replaces everything)" onPress={onImport} tone="ghost" />
-          <Button label="Start fresh" onPress={onStartFresh} tone="danger" />
+          <Button label="Start fresh" onPress={() => setStartFreshStep(1)} tone="danger" />
         </View>
         <Text style={[type.label, { color: color.ink.muted, marginTop: space.x3 }]}>
           Accepts Diamond Mind v4/v3 exports and legacy Coach Tracker v2 files. Single-player
@@ -172,6 +166,45 @@ export default function SettingsScreen() {
           </Text>
         </Row>
       </Card>
+
+      <ConfirmSheet
+        visible={!!importPrepared}
+        onClose={() => setImportPrepared(null)}
+        title="Import data"
+        confirmLabel="Replace & import"
+        onConfirm={onConfirmImport}>
+        <Text style={[type.body, { color: color.ink.body }]}>
+          This REPLACES everything currently in Diamond Mind with the file contents:
+        </Text>
+        <Text style={[type.data, { color: color.ink.body, marginTop: space.x2 }]}>
+          {importLines || 'No records found in this file.'}
+          {importNote}
+        </Text>
+        <Text style={[type.label, { color: color.ink.muted, marginTop: space.x2 }]}>
+          Export a backup first if you want one.
+        </Text>
+      </ConfirmSheet>
+
+      <ConfirmSheet
+        visible={startFreshStep === 1}
+        onClose={() => setStartFreshStep(0)}
+        title="Start fresh"
+        confirmLabel="Continue"
+        onConfirm={() => setStartFreshStep(2)}>
+        <Text style={[type.body, { color: color.ink.body }]}>
+          Erase ALL players, sessions, games, drills, and programs? This cannot be undone — export
+          a backup first if you want one.
+        </Text>
+      </ConfirmSheet>
+
+      <ConfirmSheet
+        visible={startFreshStep === 2}
+        onClose={() => setStartFreshStep(0)}
+        title="Erase everything?"
+        confirmLabel="Erase everything"
+        onConfirm={onEraseEverything}>
+        <Text style={[type.body, { color: color.ink.body }]}>Last chance — this wipes the device copy.</Text>
+      </ConfirmSheet>
     </ScrollView>
   );
 }

@@ -7,7 +7,7 @@
    this screen only orchestrates it. */
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Lock, X } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { DiamondRing } from '@/components/DiamondRing';
@@ -54,6 +54,17 @@ export default function GeneratorWizard() {
 
   const confirmed = (key: string, preChecked: boolean) => (key in confirmations ? confirmations[key] : preChecked);
 
+  // Web clamps the typed start date up to the Pitch-Smart-derived minimum
+  // (on render AND on input change) with a toast — mirror that here so the
+  // visible field never contradicts the "Start blocked" card next to it.
+  useEffect(() => {
+    if (preflight && startDate < preflight.date) {
+      setStartDate(preflight.date);
+      toast.show(`Pitch Smart: earliest eligible start is ${CT.formatDate(preflight.date)}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preflight?.date, goalId]);
+
   const runPreview = () => {
     if (!goalId) return;
     const res = CT.generator.generate(player, {
@@ -81,6 +92,12 @@ export default function GeneratorWizard() {
     haptics.success();
     setStep(4);
   };
+
+  // Web's to-step3 button stays disabled until every confirmation (including
+  // any pre-checked "on file" ones the coach might have unchecked) is on —
+  // mirror that gate here instead of only surfacing "Blocked: ..." a screen
+  // later on the pure preview step.
+  const allConfirmed = !elig?.confirms?.length || elig.confirms.every((c: any) => confirmed(c.key, c.preChecked));
 
   const groups = plan ? dP.weekGroups(plan.program, plan.assignment.daysOfWeek) : [];
   const auditViolations = plan ? CT.generator.audit(plan) : [];
@@ -172,73 +189,119 @@ export default function GeneratorWizard() {
 
         {/* STEP 2 — schedule & gates */}
         {step === 2 && goal && elig ? (
-          <ScrollView contentContainerStyle={styles.wrap}>
-            <Text style={[type.h4, { color: color.ink.hi, marginBottom: space.x2 }]}>{goal.label}</Text>
-            <Field label="Start date (YYYY-MM-DD)" value={startDate} onChangeText={setStartDate} keyboardType="numbers-and-punctuation" />
-
-            <Text style={[type.label, { color: color.ink.secondary, marginBottom: space.x1 }]}>In-season</Text>
-            <View style={{ flexDirection: 'row', gap: space.x2, marginBottom: space.x3 }}>
-              <Chip label="Off-season" active={!inSeason} compact onPress={() => setInSeason(false)} />
-              <Chip label="In-season" active={inSeason} compact onPress={() => setInSeason(true)} />
-            </View>
-            <Text style={[type.label, { color: color.ink.muted, marginBottom: space.x3 }]}>
-              {dP.inSeasonHint(goal)}
-            </Text>
-
-            {goal.id === 'thr-rfs' ? (
-              <>
-                <View style={{ flexDirection: 'row', gap: space.x2, marginBottom: space.x3 }}>
-                  <Chip label="4+ week layoff" active={longLayoff} compact onPress={() => setLongLayoff((v) => !v)} />
-                  <Chip label="Active injury" active={injury} compact onPress={() => setInjury((v) => !v)} />
+          elig.status !== 'ok' ? (
+            // Mirror web step2Html's early return: an ineligible goal (e.g.
+            // in-season max-intent throwing) hides the whole schedule form
+            // and shows only the lock reason + a way out — never a fillable
+            // "Continue" screen the coach can advance past.
+            <ScrollView contentContainerStyle={styles.wrap}>
+              <Text style={[type.h4, { color: color.ink.hi, marginBottom: space.x2 }]}>{goal.label}</Text>
+              <Card style={{ backgroundColor: color.danger.soft, borderColor: color.danger.border }}>
+                <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: space.x2 }}>
+                  <Lock size={18} color={color.danger.text} strokeWidth={1.75} />
+                  <Text style={[type.sm, { color: color.danger.text, flex: 1 }]}>{elig.reason}</Text>
                 </View>
-              </>
-            ) : null}
-
-            {preflight ? (
-              <Card style={{ backgroundColor: color.danger.soft, borderColor: color.danger.border, marginBottom: space.x3 }}>
-                <Text style={[type.sm, { color: color.danger.text, fontFamily: font.sansSemiBold }]}>
-                  Start blocked — eligible {CT.formatDate(preflight.date)}
-                </Text>
-                <Text style={[type.label, { color: color.danger.text, marginTop: space.x1 }]}>{preflight.why}</Text>
-              </Card>
-            ) : null}
-
-            {elig.warnings?.length ? (
-              <Card style={{ backgroundColor: color.warn.soft, borderColor: color.warn.border, marginBottom: space.x3 }}>
-                {elig.warnings.map((w: string, i: number) => (
-                  <Text key={i} style={[type.sm, { color: color.warn.text }]}>
-                    {w}
-                  </Text>
-                ))}
-              </Card>
-            ) : null}
-
-            {elig.confirms?.length ? (
-              <>
-                <Text style={[type.h4, { color: color.ink.hi, marginBottom: space.x2 }]}>Confirm before continuing</Text>
-                {elig.confirms.map((c: any) => {
-                  const isChecked = confirmed(c.key, c.preChecked);
-                  return (
+                {elig.substituteGoalId ? (
+                  <Pressable
+                    onPress={() => {
+                      haptics.selection();
+                      setGoalId(elig.substituteGoalId);
+                    }}
+                    style={{ marginTop: space.x3 }}>
+                    <Text style={[type.label, { color: color.accent.text, fontFamily: font.sansSemiBold }]}>
+                      Switch to "{elig.substituteLabel}" instead →
+                    </Text>
+                  </Pressable>
+                ) : null}
+                {inSeason ? (
+                  <>
+                    <Text style={[type.label, { color: color.ink.muted, marginTop: space.x3 }]}>
+                      This goal is off-season only — turn the in-season toggle off, or pick a maintenance goal.
+                    </Text>
                     <Pressable
-                      key={c.key}
                       onPress={() => {
                         haptics.selection();
-                        setConfirmations((prev) => ({ ...prev, [c.key]: !isChecked }));
+                        setInSeason(false);
                       }}
                       style={styles.confirmRow}>
-                      <View style={[styles.checkbox, isChecked && { backgroundColor: color.accent.text, borderColor: color.accent.text }]}>
-                        {isChecked ? <Text style={{ color: '#FFF', fontSize: 12 }}>✓</Text> : null}
+                      <View style={styles.checkbox}>
+                        <Text style={{ color: 'transparent', fontSize: 12 }}>✓</Text>
                       </View>
-                      <Text style={[type.sm, { color: color.ink.body, flex: 1 }]}>
-                        {c.label}
-                        {c.preChecked ? <Text style={{ color: color.ink.muted }}> (on file)</Text> : null}
-                      </Text>
+                      <Text style={[type.sm, { color: color.ink.body, flex: 1 }]}>Player is not in-season right now</Text>
                     </Pressable>
-                  );
-                })}
-              </>
-            ) : null}
-          </ScrollView>
+                  </>
+                ) : null}
+              </Card>
+            </ScrollView>
+          ) : (
+            <ScrollView contentContainerStyle={styles.wrap}>
+              <Text style={[type.h4, { color: color.ink.hi, marginBottom: space.x2 }]}>{goal.label}</Text>
+              <Field label="Start date (YYYY-MM-DD)" value={startDate} onChangeText={setStartDate} keyboardType="numbers-and-punctuation" />
+
+              <Text style={[type.label, { color: color.ink.secondary, marginBottom: space.x1 }]}>In-season</Text>
+              <View style={{ flexDirection: 'row', gap: space.x2, marginBottom: space.x3 }}>
+                <Chip label="Off-season" active={!inSeason} compact onPress={() => setInSeason(false)} />
+                <Chip label="In-season" active={inSeason} compact onPress={() => setInSeason(true)} />
+              </View>
+              <Text style={[type.label, { color: color.ink.muted, marginBottom: space.x3 }]}>
+                {dP.inSeasonHint(goal)}
+              </Text>
+
+              {goal.id === 'thr-rfs' ? (
+                <>
+                  <View style={{ flexDirection: 'row', gap: space.x2, marginBottom: space.x3 }}>
+                    <Chip label="4+ week layoff" active={longLayoff} compact onPress={() => setLongLayoff((v) => !v)} />
+                    <Chip label="Active injury" active={injury} compact onPress={() => setInjury((v) => !v)} />
+                  </View>
+                </>
+              ) : null}
+
+              {preflight ? (
+                <Card style={{ backgroundColor: color.danger.soft, borderColor: color.danger.border, marginBottom: space.x3 }}>
+                  <Text style={[type.sm, { color: color.danger.text, fontFamily: font.sansSemiBold }]}>
+                    Start blocked — eligible {CT.formatDate(preflight.date)}
+                  </Text>
+                  <Text style={[type.label, { color: color.danger.text, marginTop: space.x1 }]}>{preflight.why}</Text>
+                </Card>
+              ) : null}
+
+              {elig.warnings?.length ? (
+                <Card style={{ backgroundColor: color.warn.soft, borderColor: color.warn.border, marginBottom: space.x3 }}>
+                  {elig.warnings.map((w: string, i: number) => (
+                    <Text key={i} style={[type.sm, { color: color.warn.text }]}>
+                      {w}
+                    </Text>
+                  ))}
+                </Card>
+              ) : null}
+
+              {elig.confirms?.length ? (
+                <>
+                  <Text style={[type.h4, { color: color.ink.hi, marginBottom: space.x2 }]}>Confirm before continuing</Text>
+                  {elig.confirms.map((c: any) => {
+                    const isChecked = confirmed(c.key, c.preChecked);
+                    return (
+                      <Pressable
+                        key={c.key}
+                        onPress={() => {
+                          haptics.selection();
+                          setConfirmations((prev) => ({ ...prev, [c.key]: !isChecked }));
+                        }}
+                        style={styles.confirmRow}>
+                        <View style={[styles.checkbox, isChecked && { backgroundColor: color.accent.text, borderColor: color.accent.text }]}>
+                          {isChecked ? <Text style={{ color: '#FFF', fontSize: 12 }}>✓</Text> : null}
+                        </View>
+                        <Text style={[type.sm, { color: color.ink.body, flex: 1 }]}>
+                          {c.label}
+                          {c.preChecked ? <Text style={{ color: color.ink.muted }}> (on file)</Text> : null}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </>
+              ) : null}
+            </ScrollView>
+          )
         ) : null}
 
         {/* STEP 3 — preview */}
@@ -324,7 +387,11 @@ export default function GeneratorWizard() {
             <View style={{ flex: 1 }}>
               <Btn
                 label={step === 3 ? 'Create & assign' : 'Continue'}
-                disabled={(step === 1 && (!goalId || elig?.status === 'locked')) || (step === 3 && (!!planError || !plan))}
+                disabled={
+                  (step === 1 && (!goalId || elig?.status === 'locked')) ||
+                  (step === 2 && (!elig || elig.status !== 'ok' || !allConfirmed)) ||
+                  (step === 3 && (!!planError || !plan))
+                }
                 onPress={() => {
                   if (step === 1) {
                     haptics.selection();

@@ -20,7 +20,7 @@ import {
   UserRound,
 } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { DiamondMeter } from '@/components/DiamondMeter';
 import { DiamondRing } from '@/components/DiamondRing';
@@ -488,9 +488,14 @@ export default function PlayerProfile() {
             <Pressable
               onPress={async () => {
                 try {
-                  await io.exportPlayer(p.id);
+                  const res = await io.exportPlayer(p.id);
+                  if (res) {
+                    haptics.success();
+                    toast.show(`Exported ${res.filename}`);
+                  }
                 } catch (e: any) {
-                  Alert.alert('Export failed', e?.message || 'Could not export.');
+                  haptics.error();
+                  toast.show(e?.message || 'Export failed — could not export.');
                 }
               }}
               style={styles.ghostBtn}>

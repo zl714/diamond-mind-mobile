@@ -25,7 +25,7 @@ import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 
 import { ToastProvider } from '@/components/Toast';
-import { color, font, radius } from '@/lib/theme';
+import { color, font, layout, radius } from '@/lib/theme';
 
 export const unstable_settings = { anchor: '(tabs)' };
 
@@ -67,7 +67,17 @@ export default function RootLayout() {
           headerStyle: { backgroundColor: color.bg.base },
           headerTitleStyle: { fontFamily: font.sansSemiBold, color: color.ink.hi },
           headerTintColor: color.accent.text,
-          contentStyle: { backgroundColor: color.bg.base },
+          // Clamp+center body content on large screens (iPad) — see
+          // lib/theme.ts `layout.maxContentWidth`. The (tabs) group applies
+          // its own equivalent clamp via sceneStyle (see (tabs)/_layout.tsx)
+          // so every non-tab stack screen (settings, player detail, sheets,
+          // wizards, ...) gets the same treatment here.
+          contentStyle: {
+            backgroundColor: color.bg.base,
+            width: '100%',
+            maxWidth: layout.maxContentWidth,
+            alignSelf: 'center',
+          },
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />

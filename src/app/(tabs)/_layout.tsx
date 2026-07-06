@@ -5,11 +5,12 @@
 import { Tabs, router } from 'expo-router';
 import { Bell, ClipboardList, House, PencilLine, Settings, Trophy, Users } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import derive from '@/lib/derive';
 import * as haptics from '@/lib/haptics';
 import { useStore } from '@/lib/useStore';
-import { color, font, shadow, touch } from '@/lib/theme';
+import { color, font, layout, shadow, touch } from '@/lib/theme';
 
 function MoundButton() {
   // Context dot: warn-amber on the ring's upper-right when today has unlogged
@@ -80,6 +81,10 @@ function HeaderRight() {
 }
 
 export default function TabLayout() {
+  // Bottom safe-area inset (home indicator on notched iPhones) — the tab
+  // bar height was a bare constant with no insets.bottom term, risking the
+  // raised Mound FAB and tab labels crowding the home indicator on-device.
+  const insets = useSafeAreaInsets();
   return (
     <Tabs
       screenListeners={{
@@ -90,7 +95,10 @@ export default function TabLayout() {
         headerTitleStyle: { fontFamily: font.sansSemiBold, color: color.ink.hi, fontSize: 17 },
         headerShadowVisible: false,
         headerRight: () => <HeaderRight />,
-        sceneStyle: { backgroundColor: color.bg.base },
+        // Clamp+center scene content on large screens (iPad) — see
+        // lib/theme.ts `layout.maxContentWidth` for why. Header/tab bar
+        // above stay full width; only the body column is constrained.
+        sceneStyle: { backgroundColor: color.bg.base, width: '100%', maxWidth: layout.maxContentWidth, alignSelf: 'center' },
         tabBarActiveTintColor: color.accent.text,
         tabBarInactiveTintColor: color.ink.muted,
         tabBarLabelStyle: { fontFamily: font.sansMedium, fontSize: 11 },
@@ -98,7 +106,8 @@ export default function TabLayout() {
           backgroundColor: color.surface.card,
           borderTopWidth: 1,
           borderTopColor: color.border.default,
-          height: touch.tabBar + 28,
+          height: touch.tabBar + 28 + insets.bottom,
+          paddingBottom: insets.bottom,
         },
       }}>
       <Tabs.Screen

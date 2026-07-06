@@ -89,6 +89,14 @@ export function BattingLineSheet({
   const lines = CT.store.where('battingStatLines', 'gameId', game.id);
   const taken = lines.filter((l: any) => l.id !== existing?.id).map((l: any) => l.playerId);
   const opts = playerOptions(existing?.playerId, taken);
+  // Plain local (not a bare `existing.id` property read) — with
+  // experiments.reactCompiler on, the compiler hoists a raw `existing.id`
+  // expression used inside an unguarded closure (like onDelete below) into
+  // an unconditional memo-dependency check that runs on EVERY render, even
+  // in "add new" mode where `existing` is null — crashing the whole sheet
+  // before the coach can enter a single line. Deriving it once via optional
+  // chaining keeps the closures null-safe regardless of compiler memoization.
+  const existingId = existing?.id ?? null;
 
   const [playerId, setPlayerId] = useState(existing?.playerId ?? opts[0]?.value ?? '');
   const [pa, setPa] = useState(existing?.pa != null ? String(existing.pa) : '');
@@ -114,7 +122,7 @@ export function BattingLineSheet({
     BAT_SPECS.forEach((s) => {
       data[s.name] = counters[s.name] === '' ? 0 : Math.round(Number(counters[s.name]) || 0);
     });
-    if (existing) CT.store.update('battingStatLines', existing.id, data);
+    if (existingId) CT.store.update('battingStatLines', existingId, data);
     else CT.store.insert('battingStatLines', data);
     haptics.impactMedium();
     toast.show('Batting line saved');
@@ -122,7 +130,8 @@ export function BattingLineSheet({
   };
 
   const onDelete = () => {
-    CT.store.remove('battingStatLines', existing.id);
+    if (!existingId) return;
+    CT.store.remove('battingStatLines', existingId);
     haptics.impactMedium();
     toast.show('Line deleted');
     onClose();
@@ -180,10 +189,14 @@ export function PitchingLineSheet({
 }) {
   const toast = useToast();
   const opts = playerOptions(existing?.playerId);
+  // See BattingLineSheet's `existingId` comment: keep raw `existing.id`
+  // property reads out of unguarded closures/initializers so the React
+  // Compiler's memo-dependency extraction can't dereference a null `existing`.
+  const existingId = existing?.id ?? null;
 
   const [playerId, setPlayerId] = useState(existing?.playerId ?? opts[0]?.value ?? '');
   const [outs, setOuts] = useState(existing?.outs != null ? String(existing.outs) : '');
-  const [decision, setDecision] = useState<string>((existing && game.decisions?.[existing.id]) || '');
+  const [decision, setDecision] = useState<string>((existingId && game.decisions?.[existingId]) || '');
   const [counters, setCounters] = useState<Record<string, string>>(
     Object.fromEntries(PIT_SPECS.map((s) => [s.name, existing?.[s.name] != null ? String(existing[s.name]) : ''])),
   );
@@ -200,7 +213,7 @@ export function PitchingLineSheet({
     PIT_SPECS.forEach((s) => {
       data[s.name] = counters[s.name] === '' ? 0 : Math.round(Number(counters[s.name]) || 0);
     });
-    const saved = existing ? CT.store.update('pitchingAppearances', existing.id, data) : CT.store.insert('pitchingAppearances', data);
+    const saved = existingId ? CT.store.update('pitchingAppearances', existingId, data) : CT.store.insert('pitchingAppearances', data);
     const nextDecisions = Object.assign({}, game.decisions);
     if (decision) nextDecisions[saved.id] = decision;
     else delete nextDecisions[saved.id];
@@ -211,9 +224,10 @@ export function PitchingLineSheet({
   };
 
   const onDelete = () => {
-    CT.store.remove('pitchingAppearances', existing.id);
+    if (!existingId) return;
+    CT.store.remove('pitchingAppearances', existingId);
     const nextDecisions = Object.assign({}, game.decisions);
-    delete nextDecisions[existing.id];
+    delete nextDecisions[existingId];
     CT.store.update('games', game.id, { decisions: nextDecisions });
     haptics.impactMedium();
     toast.show('Outing deleted');
@@ -264,6 +278,8 @@ export function FieldingLineSheet({
 }) {
   const toast = useToast();
   const opts = playerOptions(existing?.playerId);
+  // See BattingLineSheet's `existingId` comment.
+  const existingId = existing?.id ?? null;
 
   const [playerId, setPlayerId] = useState(existing?.playerId ?? opts[0]?.value ?? '');
   const [position, setPosition] = useState(existing?.position ?? '');
@@ -283,7 +299,7 @@ export function FieldingLineSheet({
     FLD_SPECS.forEach((s) => {
       data[s.name] = counters[s.name] === '' ? 0 : Math.round(Number(counters[s.name]) || 0);
     });
-    if (existing) CT.store.update('fieldingStatLines', existing.id, data);
+    if (existingId) CT.store.update('fieldingStatLines', existingId, data);
     else CT.store.insert('fieldingStatLines', data);
     haptics.impactMedium();
     toast.show('Fielding line saved');
@@ -291,7 +307,8 @@ export function FieldingLineSheet({
   };
 
   const onDelete = () => {
-    CT.store.remove('fieldingStatLines', existing.id);
+    if (!existingId) return;
+    CT.store.remove('fieldingStatLines', existingId);
     haptics.impactMedium();
     toast.show('Line deleted');
     onClose();

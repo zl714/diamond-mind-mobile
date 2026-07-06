@@ -14,6 +14,7 @@ import { WorkloadChart, WorkloadLegend } from '@/components/WorkloadChart';
 import { ClipboardList, Plus } from 'lucide-react-native';
 import CT from '@/core';
 import dA from '@/lib/derive-armsafety';
+import { useStore } from '@/lib/useStore';
 import { color, font, radius, space, type } from '@/lib/theme';
 
 const FLAG_TONE: Record<string, { bg: string; bd: string; fg: string; Icon: any }> = {
@@ -33,7 +34,11 @@ function Kpi({ label, value, tone }: { label: string; value: string; tone?: stri
 
 export function ArmSafetyCard({ player, expandable = true }: { player: any; expandable?: boolean }) {
   const [logOpen, setLogOpen] = useState(false);
-  const logs = CT.store.byPlayer('workloadLogs', player.id);
+  // Subscribe via useStore (not a bare CT.store.byPlayer read) so this card
+  // re-renders the instant a workload log is appended from its own "Log
+  // outing" sheet — otherwise it only refreshes when some ancestor happens
+  // to re-render for an unrelated reason.
+  const logs = useStore((ct) => ct.store.byPlayer('workloadLogs', player.id));
   const v = CT.pitchsmart.evaluate(player, logs);
   const flag = dA.flagCopy(v);
   const pain = dA.painBanner(player);

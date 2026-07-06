@@ -88,6 +88,18 @@ export const shadow = {
 /* Field-first touch targets. */
 export const touch = { min: 44, field: 52, cta: 52, tabBar: 56, mound: 60 } as const;
 
+/* Large-screen content clamp (iPad/large-window). app.json declares
+   ios.supportsTablet: true, but every screen is a single flex:1 phone
+   layout with no width cap — on a 10"+ iPad that stretches 2-column stat
+   grids into ~600pt cards with a lone number floating in white space, and
+   leaves sheets (checkin, etc.) roughly half-empty below their inputs.
+   Centering scene content at a phone-sane max width (applied once, at the
+   navigator level — see (tabs)/_layout.tsx sceneStyle and root _layout.tsx
+   Stack contentStyle) turns "phone view stretched wide" into a deliberate
+   centered column, the same pattern most non-iPad-optimized apps use.
+   Chrome (header, tab bar) stays full width; only body content is clamped. */
+export const layout = { maxContentWidth: 560 } as const;
+
 /* Motion budget: micro only, plus exactly two sweep moments (ring, generator reveal). */
 export const motion = {
   micro: { fast: 120, base: 150, slow: 200 }, // cubic(.4,0,.2,1)
